@@ -1,73 +1,119 @@
-# React + TypeScript + Vite
+# Remi 51 - Balkan Rummy Card Game
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An offline single-player web-based implementation of the classic Balkan Rummy game (Remi 51) built with React and TypeScript.
 
-Currently, two official plugins are available:
+## 🎮 Play the Game
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+1. Clone the repository
+2. Install dependencies: `npm install`
+3. Run the development server: `npm run dev`
+4. Open your browser and navigate to `http://localhost:5173`
 
-## React Compiler
+## 🎯 Game Rules
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+**Remi 51** is a classic card game where the goal is to form valid melds and be the first to discard all your cards.
 
-## Expanding the ESLint configuration
+### Setup
+- Uses 2 standard decks + 4 jokers (108 cards total)
+- Player receives 15 cards, AI receives 14 cards
+- Player with 15 cards goes first
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Gameplay
+1. **Draw Phase**: Draw one card from either the deck or discard pile
+2. **Meld Phase** (optional): Create melds or add to existing ones
+3. **Discard Phase**: Discard one card to end your turn
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### Opening Requirements
+- Must have at least **51 points** in valid melds to open
+- **Cannot open in the first round**
+- Maximum **1 joker per meld** when opening
+- After opening, you can add cards to any player's melds
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### Valid Melds
+- **Sets**: 3 or more cards of the same rank with different suits (e.g., 7♥ 7♦ 7♣)
+- **Runs**: 3 or more consecutive cards of the same suit (e.g., 5♠ 6♠ 7♠)
+- Jokers can substitute for any card
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Special Rules
+- **Joker Burial**: Cannot discard a joker unless it's your last card
+- **Win Condition**: Must discard your final card to win (cannot win by adding to melds)
+- Jokers can be replaced with the actual card they represent
+
+### Card Values
+- Ace: 11 points
+- Face cards (J, Q, K): 10 points each
+- Number cards: Face value (2-10)
+
+## 🤖 AI Difficulty Levels
+
+- **Easy**: Random decisions with basic strategy
+- **Normal**: Evaluates potential melds and makes tactical choices
+- **Hard**: Advanced strategy with optimal meld formation and card tracking
+
+## 🛠️ Development
+
+### Available Scripts
+
+- `npm run dev` - Start development server
+- `npm run build` - Build for production
+- `npm run preview` - Preview production build
+- `npm test` - Run test suite
+- `npm run lint` - Lint the codebase
+
+### Tech Stack
+
+- **React 19.2** - UI framework
+- **TypeScript 5.9** - Type safety
+- **Vite 7.2** - Build tool and dev server
+- **Vitest 4.0** - Testing framework
+- **CSS3** - Styling
+
+### Project Structure
+
+```
+src/
+├── ai/              # AI player logic
+├── components/      # React components
+├── hooks/           # Custom React hooks
+├── tests/           # Unit tests
+├── types/           # TypeScript type definitions
+└── utils/           # Game logic and utilities
+    ├── deck.ts           # Card deck management
+    ├── gameEngine.ts     # Core game logic
+    ├── meldValidator.ts  # Meld validation rules
+    └── storage.ts        # localStorage integration
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## ✅ Features
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+- ✨ Full Remi 51 rule implementation
+- 🎨 Clean, intuitive card-based UI
+- 🤖 Three AI difficulty levels
+- 💾 Automatic game state persistence
+- 🧪 Comprehensive test coverage (28 tests)
+- 📱 Responsive design
+- ⚡ Fast performance with Vite
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## 🧪 Testing
+
+Run the test suite:
+
+```bash
+npm test
 ```
+
+Tests cover:
+- Deck creation and shuffling
+- Meld validation (sets and runs)
+- Game engine mechanics
+- Opening requirements
+- Win conditions
+- Special rules (joker burial, etc.)
+
+## 📝 License
+
+MIT
+
+## 👤 Author
+
+Built by GitHub Copilot for manison88

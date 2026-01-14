@@ -41,5 +41,5 @@ export interface GameState {
 
 export interface GameAction {
   type: 'draw' | 'discard' | 'meld' | 'addToMeld' | 'replaceJoker';
-  payload: any;
+  payload?: unknown;
 }

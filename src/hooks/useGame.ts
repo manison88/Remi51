@@ -5,20 +5,18 @@ import { AIPlayer } from '../ai/aiPlayer';
 import { saveGameState, loadGameState } from '../utils/storage';
 
 export function useGame(difficulty: Difficulty) {
-  const [gameState, setGameState] = useState<GameState | null>(null);
+  const [gameState, setGameState] = useState<GameState | null>(() => {
+    // Initialize or load game on first render
+    const savedState = loadGameState();
+    if (savedState && savedState.difficulty === difficulty) {
+      return savedState;
+    } else {
+      return createInitialGameState(difficulty);
+    }
+  });
   const [selectedCards, setSelectedCards] = useState<string[]>([]);
   const [aiPlayer] = useState(() => new AIPlayer(difficulty));
   const [isAIThinking, setIsAIThinking] = useState(false);
-
-  // Initialize or load game
-  useEffect(() => {
-    const savedState = loadGameState();
-    if (savedState && savedState.difficulty === difficulty) {
-      setGameState(savedState);
-    } else {
-      setGameState(createInitialGameState(difficulty));
-    }
-  }, [difficulty]);
 
   // Save game state whenever it changes
   useEffect(() => {
@@ -33,15 +31,24 @@ export function useGame(difficulty: Difficulty) {
 
     const currentPlayer = getCurrentPlayer(gameState);
     if (currentPlayer.isAI && !isAIThinking) {
-      setIsAIThinking(true);
+      let cancelled = false;
       
-      // Small delay before AI starts
+      // Small delay before AI starts, then set thinking state
       setTimeout(() => {
-        aiPlayer.playTurn(gameState).then(newState => {
-          setGameState(newState);
-          setIsAIThinking(false);
-        });
+        if (!cancelled) {
+          setIsAIThinking(true);
+          aiPlayer.playTurn(gameState).then(newState => {
+            if (!cancelled) {
+              setGameState(newState);
+              setIsAIThinking(false);
+            }
+          });
+        }
       }, 1000);
+
+      return () => {
+        cancelled = true;
+      };
     }
   }, [gameState, aiPlayer, isAIThinking]);
 
