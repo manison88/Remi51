@@ -1,0 +1,19 @@
+.hand {
+  margin: 20px 0;
+}
+
+.hand-label {
+  margin-bottom: 10px;
+  color: #333;
+  font-size: 1.2em;
+}
+
+.hand-cards {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 15px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  min-height: 130px;
+}
